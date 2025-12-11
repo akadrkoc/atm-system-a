@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ATM System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Small notification box (success/error messages) -->
+<div id="notification" class="hidden"></div>
+
+<h1>ATM System</h1>
+
+<!-- Register a new user -->
+<section>
+    <h2>Create User</h2>
+    <input id="name" placeholder="Name">
+    <input id="balance" placeholder="Starting balance" type="number">
+    <button onclick="registerUser()">Register</button>
+</section>
+
+<!-- Check a user's balance -->
+<section>
+    <h2>Check Balance</h2>
+    <input id="balanceId" placeholder="User ID">
+    <button onclick="getBalance()">Get Balance</button>
+    <p id="balanceResult"></p>
+</section>
+
+<!-- Deposit money into a user account -->
+<section>
+    <h2>Deposit Money</h2>
+    <input id="depositId" placeholder="User ID">
+    <input id="depositAmount" placeholder="Amount" type="number">
+    <button onclick="deposit()">Deposit</button>
+</section>
+
+<!-- Withdraw money from a user account -->
+<section>
+    <h2>Withdraw Money</h2>
+    <input id="withdrawId" placeholder="User ID">
+    <input id="withdrawAmount" placeholder="Amount" type="number">
+    <button onclick="withdraw()">Withdraw</button>
+</section>
+
+<!-- Show the full transaction history for a user -->
+<section>
+    <h2>Transaction History</h2>
+    <input id="transId" placeholder="User ID">
+    <button onclick="getTransactions()">Get History</button>
+    <pre id="transResult"></pre>
+</section>
+
+<!-- Simple popup modal showing the new user's ID -->
+<div id="idModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>User Created!</h2>
+        <p>Your User ID is:</p>
+       <!--<p>You will make your transactions with this ID. </p>!-->
+        <p id="modalUserId" class="userid-box"></p>
+        <button onclick="closeModal()">OK</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
